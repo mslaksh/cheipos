@@ -1,0 +1,10 @@
+config/build.env
+work/
+artifacts/
+*.img
+*.zip
+*.tar
+*.tar.gz
+*.dtb
+*.dtbo
+*.bin

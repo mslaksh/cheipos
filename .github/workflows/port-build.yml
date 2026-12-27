@@ -1,0 +1,67 @@
+name: LXX503 port build
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Build stage
+        required: true
+        type: choice
+        options:
+          - diagnostics
+          - kernel
+          - cheip
+        default: diagnostics
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/**'
+      - 'device/**'
+      - 'config/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lxx503-port-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Checkout port repository
+        uses: actions/checkout@v4
+
+      - name: Install host dependencies
+        run: bash scripts/setup-host.sh
+
+      - name: Configure build
+        run: |
+          if [ -f config/build.env ]; then
+            echo "Using config/build.env from runner workspace"
+          else
+            cp config/build.env.example config/build.env
+          fi
+
+      - name: Run selected stage
+        env:
+          BUILD_MODE: ${{ inputs.mode || 'diagnostics' }}
+        run: |
+          chmod +x scripts/*.sh
+          bash scripts/build.sh "$BUILD_MODE"
+
+      - name: Upload logs and artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lxx503-${{ inputs.mode || 'diagnostics' }}-${{ github.run_number }}
+          path: |
+            artifacts/
+            work/kernel/.config
+            work/kernel/arch/arm64/boot/Image*
+            work/kernel/arch/arm64/boot/dts/**/*.dtb
+          if-no-files-found: warn
+          retention-days: 14

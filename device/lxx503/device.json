@@ -1,0 +1,27 @@
+{
+  "name": "Lava Blaze 5G",
+  "codename": "lava-lxx503",
+  "model": "LXX503",
+  "soc": "MediaTek MT6833",
+  "arch": "aarch64",
+  "android_kernel_baseline": "4.19.191",
+  "status": "port",
+  "maintainer": "REPLACE_WITH_GITHUB_USERNAME",
+  "works": [],
+  "missing": [
+    "mainline-kernel",
+    "device-tree",
+    "postmarketos-boot",
+    "display",
+    "touch",
+    "usb-networking",
+    "wifi",
+    "drm-gpu-mesa",
+    "audio",
+    "modem",
+    "camera",
+    "suspend"
+  ],
+  "install": "experimental",
+  "notes": "Manifest for this independent bring-up repository; not yet an upstream Cheip OS device definition."
+}
