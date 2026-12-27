@@ -29,20 +29,23 @@ concurrency:
 
 jobs:
   build:
+    name: Build LXX503 port
     runs-on: ubuntu-24.04
     timeout-minutes: 180
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+
     steps:
       - name: Checkout port repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install host dependencies
         run: bash scripts/setup-host.sh
 
       - name: Configure build
+        shell: bash
         run: |
-          if [ -f config/build.env ]; then
-            echo "Using config/build.env from runner workspace"
-          else
+          if [[ ! -f config/build.env ]]; then
             cp config/build.env.example config/build.env
           fi
 
@@ -55,7 +58,7 @@ jobs:
 
       - name: Upload logs and artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: lxx503-${{ inputs.mode || 'diagnostics' }}-${{ github.run_number }}
           path: |
