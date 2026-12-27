@@ -1,3 +1,4 @@
+
 {
   "name": "Lava Blaze 5G",
   "codename": "lava-lxx503",
@@ -6,7 +7,7 @@
   "arch": "aarch64",
   "android_kernel_baseline": "4.19.191",
   "status": "port",
-  "maintainer": "REPLACE_WITH_GITHUB_USERNAME",
+  "maintainer": "mslaksh",
   "works": [],
   "missing": [
     "mainline-kernel",
@@ -23,5 +24,5 @@
     "suspend"
   ],
   "install": "experimental",
-  "notes": "Manifest for this independent bring-up repository; not yet an upstream Cheip OS device definition."
+  "notes": "Experimental independent Cheip OS port for Lava Blaze 5G LXX503. Mainline kernel, device tree and hardware support are not yet verified. Not an upstream Cheip OS device definition."
 }
